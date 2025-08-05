@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import '../models/crypto_assets.dart';
+import '../utils/number_utils.dart';
 
 class CryptoListItem extends StatelessWidget {
   final CryptoAsset asset;
   final Color colorIcon;
-  final NumberFormat usCurrencyFormatter = NumberFormat('#,##0.00', 'en_US');
 
   CryptoListItem({
     super.key,
@@ -67,7 +66,7 @@ class CryptoListItem extends StatelessWidget {
               ),
             ),
             Text(
-              '\$${usCurrencyFormatter.format(price)}',
+              '\$${price.toCommaString()}',
               style: const TextStyle(
                 fontFamily: 'SF Pro Text',
                 fontWeight: FontWeight.w700,

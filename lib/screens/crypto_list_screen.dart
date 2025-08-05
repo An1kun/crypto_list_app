@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/crypto_assets.dart';
 import '../services/crypto_api_services.dart';
 import '../utils/color_generator.dart';
-import '../widgets/crypto_list_item.dart';
+import '../widgets/crypto_list_body.dart';
 
 class CryptoListScreen extends StatefulWidget {
   const CryptoListScreen({super.key});
@@ -103,7 +103,7 @@ class _CryptoListScreenState extends State<CryptoListScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        backgroundColor: Colors.red,
       ),
     );
   }
@@ -114,47 +114,26 @@ class _CryptoListScreenState extends State<CryptoListScreen> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(
-          'Test Project',
+          'Crypto Assets',
+          style: TextStyle(
+            fontFamily: 'SF Pro Text',
+            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            height: 24 / 17,
+            letterSpacing: -0.41,
+          ),
         ),
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black,
       ),
-      body: _buildBody(),
-    );
-  }
-
-  Widget _buildBody() {
-    if (_isLoading && _cryptoAssets.isEmpty) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    }
-
-    return ListView.builder(
-      controller: _scrollController,
-      padding: const EdgeInsets.all(16),
-      itemCount: _cryptoAssets.length + (_hasMoreData ? 1 : 0),
-      itemBuilder: (context, index) {
-        if (index == _cryptoAssets.length) {
-          return _buildLoadingIndicator();
-        }
-
-        return CryptoListItem(
-          asset: _cryptoAssets[index],
-          colorIcon: _containerColors[index],
-        );
-      },
-    );
-  }
-
-  Widget _buildLoadingIndicator() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      alignment: Alignment.center,
-      child: _isLoading
-          ? const CircularProgressIndicator()
-          : const SizedBox.shrink(),
+      body: CryptoListBody(
+        cryptoAssets: _cryptoAssets,
+        containerColors: _containerColors,
+        scrollController: _scrollController,
+        isLoading: _isLoading,
+        hasMoreData: _hasMoreData,
+      ),
     );
   }
 }
